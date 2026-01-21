@@ -1,0 +1,57 @@
+<!DOCTYPE>
+<html>
+<head>
+<title>HTML Prototype/Example</title>
+</head>
+
+<body>
+	HP:
+	<p id=hp>
+		10
+	</p>
+	MP:
+	<p id=mp>
+		5
+	</p>
+	ATK:
+	<p id=atk>
+		5
+	</p>
+	MAGIC:
+	<p id=magic>
+		5
+	</p>
+	<div>
+		<select name=class id=class>
+			<option value="mage">Mage</option>
+			<option value="warrior">Warrior</option>
+		</select>
+		<input type="button" value="Add class" onclick="multiclass()">
+	</div>
+	<script>
+		function multiclass() {
+			pickedClass = document.getElementById("class").value
+			hpMod = 0
+			mpMod = 0
+			atkMod = 0
+			magicMod = 0
+			if (pickedClass == "mage"){
+				hpMod = 0
+				mpMod = 5
+				atkMod = 0
+				magicMod = 6
+			} else if (pickedClass == "warrior"){
+				hpMod = 3
+				mpMod = 0
+				atkMod = 5
+				magicMod = 0
+			}
+			console.log(parseInt(document.getElementById("hp").innerHTML) + hpMod)
+			document.getElementById("hp").innerHTML = parseInt(document.getElementById("hp").innerHTML) + hpMod
+			document.getElementById("mp").innerHTML = parseInt(document.getElementById("mp").innerHTML) + mpMod
+			document.getElementById("atk").innerHTML = parseInt(document.getElementById("atk").innerHTML) + atkMod
+			document.getElementById("magic").innerHTML = parseInt(document.getElementById("magic").innerHTML) + magicMod
+		}
+	</script>
+</body>
+</html>
